@@ -1,0 +1,591 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@400;500;600&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg-void: #f3ebdc;
+  --aura-core: rgba(212, 152, 48, 0.32);
+  --aura-mid: rgba(190, 132, 38, 0.15);
+  --aura-outer: rgba(168, 114, 30, 0.05);
+  --sand-opacity: 0.075;
+
+  --surface-glass: rgba(255, 252, 246, 0.80);
+  --surface-card: rgba(255, 253, 249, 0.90);
+  --surface-pill: rgba(168, 118, 36, 0.10);
+  --surface-pill-hover: rgba(168, 118, 36, 0.19);
+
+  --ink-primary: #1c1610;
+  --ink-secondary: #5c4d3c;
+  --ink-muted: #8b7963;
+
+  --accent-gold: #9e6d1c;
+  --accent-gold-bright: #c48c2b;
+  --accent-gold-glow: rgba(158, 109, 28, 0.25);
+  --accent-emerald: #176648;
+  --accent-emerald-bg: rgba(23, 102, 72, 0.11);
+  --accent-crimson: #b33939;
+
+  --hairline: rgba(145, 104, 38, 0.18);
+  --hairline-strong: rgba(145, 104, 38, 0.38);
+
+  --shadow-stage: 0 28px 80px -22px rgba(42, 29, 13, 0.18), 0 6px 20px rgba(42, 29, 13, 0.06);
+  --shadow-float: 0 10px 26px -10px rgba(42, 29, 13, 0.14);
+
+  --sand-noise: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='sand'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23sand)'/%3E%3C/svg%3E");
+  --custom-crest: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%239e6d1c' stroke-width='1.5'%3E%3Crect x='16' y='16' width='32' height='32' rx='2'/%3E%3Crect x='16' y='16' width='32' height='32' rx='2' transform='rotate(45 32 32)'/%3E%3Ccircle cx='32' cy='32' r='8' stroke='%23c48c2b' stroke-width='1.4'/%3E%3Ccircle cx='32' cy='32' r='2.5' fill='%23c48c2b' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-void: #0b0a09;
+    --aura-core: rgba(224, 170, 74, 0.30);
+    --aura-mid: rgba(186, 132, 42, 0.14);
+    --aura-outer: rgba(128, 86, 24, 0.05);
+    --sand-opacity: 0.085;
+
+    --surface-glass: rgba(22, 18, 14, 0.78);
+    --surface-card: rgba(25, 21, 16, 0.88);
+    --surface-pill: rgba(218, 172, 86, 0.09);
+    --surface-pill-hover: rgba(218, 172, 86, 0.18);
+
+    --ink-primary: #f2ece1;
+    --ink-secondary: #b5a996;
+    --ink-muted: #786d5d;
+
+    --accent-gold: #deb059;
+    --accent-gold-bright: #f0c978;
+    --accent-gold-glow: rgba(222, 176, 89, 0.26);
+    --accent-emerald: #4ab88a;
+    --accent-emerald-bg: rgba(74, 184, 138, 0.13);
+    --accent-crimson: #e06c6c;
+
+    --hairline: rgba(222, 176, 89, 0.15);
+    --hairline-strong: rgba(222, 176, 89, 0.34);
+
+    --shadow-stage: 0 32px 90px -22px rgba(0, 0, 0, 0.88), 0 8px 24px rgba(0, 0, 0, 0.55);
+    --shadow-float: 0 10px 26px -10px rgba(0, 0, 0, 0.75);
+
+    --custom-crest: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cg fill='none' stroke='%23deb059' stroke-width='1.5'%3E%3Crect x='16' y='16' width='32' height='32' rx='2'/%3E%3Crect x='16' y='16' width='32' height='32' rx='2' transform='rotate(45 32 32)'/%3E%3Ccircle cx='32' cy='32' r='8' stroke='%23f0c978' stroke-width='1.4'/%3E%3Ccircle cx='32' cy='32' r='2.5' fill='%23f0c978' stroke='none'/%3E%3C/g%3E%3C/svg%3E");
+  }
+}
+
+.a2hs_a2hs__2xwYX,
+.a2hs_installMessage__3AceM,
+.searchbox_ArabicKeyboardOff__CVdEM,
+.searchbox_ArabicKeyboardOn__1y01X,
+.searchbox_SmartSwitchWrapper__CPoDj,
+.hg-theme-default,
+#root > div > label.px-3 {
+  display: none !important;
+}
+
+@keyframes sanctuaryReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes auraBreathe {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -12px, 0) scale(1.03);
+  }
+}
+
+@keyframes sandDrift {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, -24px, 0);
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  @keyframes scrollAuraDrift {
+    from {
+      transform: translate3d(0, 0, 0) scale(1);
+    }
+    to {
+      transform: translate3d(0, -56px, 0) scale(1.05);
+    }
+  }
+
+  @keyframes scrollSandDrift {
+    from {
+      transform: translate3d(0, 0, 0);
+    }
+    to {
+      transform: translate3d(0, 42px, 0);
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+html {
+  background-color: var(--bg-void) !important;
+  min-height: 100vh;
+}
+
+body {
+  background: transparent !important;
+  color: var(--ink-primary) !important;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif !important;
+  font-size: 15px !important;
+  line-height: 1.6 !important;
+  min-height: 100vh;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow-x: hidden;
+  position: relative;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: -80px;
+  z-index: 0;
+  pointer-events: none;
+  contain: strict;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  background:
+    radial-gradient(
+      ellipse 68% 52% at 50% 42%,
+      var(--aura-core) 0%,
+      var(--aura-mid) 38%,
+      var(--aura-outer) 64%,
+      transparent 82%
+    );
+  animation: auraBreathe 9s ease-in-out infinite;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: -80px;
+  z-index: 0;
+  pointer-events: none;
+  contain: strict;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  background-image: var(--sand-noise);
+  background-size: 160px 160px;
+  background-repeat: repeat;
+  opacity: var(--sand-opacity);
+  -webkit-mask-image: radial-gradient(ellipse 75% 60% at 50% 42%, #000 0%, rgba(0, 0, 0, 0.45) 58%, transparent 88%);
+  mask-image: radial-gradient(ellipse 75% 60% at 50% 42%, #000 0%, rgba(0, 0, 0, 0.45) 58%, transparent 88%);
+  animation: sandDrift 20s ease-in-out infinite alternate;
+}
+
+@supports (animation-timeline: scroll()) {
+  body::before {
+    animation: scrollAuraDrift linear both;
+    animation-timeline: scroll(root);
+  }
+  body::after {
+    animation: scrollSandDrift linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+#root,
+.modal,
+.modal-backdrop,
+.popover,
+.toast,
+#yamli_div {
+  position: relative;
+  z-index: 1;
+}
+
+[dir="rtl"],
+.wordList_word__2rgk7,
+.wordList_rootText__PHHo1,
+.word_rootText__QKxA1,
+.quranreferences_QuranText__3N52x,
+.wordList_plural__2zWXr,
+#searchInput.searchbox_searchInput__3koyE {
+  font-family: 'Noto Naskh Arabic', serif !important;
+}
+
+a {
+  color: var(--accent-gold) !important;
+  text-decoration: none !important;
+  transition: color 0.18s ease, opacity 0.18s ease;
+}
+
+a:hover {
+  color: var(--accent-gold-bright) !important;
+}
+
+mark {
+  background: var(--surface-pill-hover) !important;
+  color: var(--accent-gold-bright) !important;
+  padding: 0.05em 0.3em !important;
+  border-radius: 5px;
+}
+
+mark mark {
+  background: transparent !important;
+  color: inherit !important;
+  padding: 0 !important;
+}
+
+#root {
+  min-height: 100vh;
+  width: 100%;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 3rem 1.5rem 4.5rem;
+}
+
+.App-header {
+  background: transparent !important;
+  background-image: none !important;
+  min-height: 0 !important;
+  width: 100%;
+  max-width: 780px;
+  padding: 0 0 1.65rem 0 !important;
+  margin: 0 auto !important;
+  border: none !important;
+  box-shadow: none !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+  text-align: center !important;
+  gap: 0.9rem;
+  animation: sanctuaryReveal 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.App-header::after {
+  display: none !important;
+}
+
+.App-header .logo {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--surface-glass);
+  border: 1px solid var(--hairline-strong);
+  box-shadow: var(--shadow-float), 0 0 24px var(--accent-gold-glow);
+  transition: transform 0.25s ease, border-color 0.25s ease;
+}
+
+.App-header .logo:hover {
+  transform: scale(1.05);
+  border-color: var(--accent-gold);
+}
+
+.App-header .logo img {
+  display: none !important;
+}
+
+.App-header .logo::before {
+  content: "";
+  width: 40px;
+  height: 40px;
+  background-image: var(--custom-crest);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: contain;
+}
+
+.App-header > div:last-child {
+  font-family: 'Cormorant Garamond', Georgia, serif !important;
+  font-size: clamp(2.15rem, 4vw, 3.05rem) !important;
+  font-weight: 600 !important;
+  letter-spacing: -0.01em !important;
+  line-height: 1.15 !important;
+  color: var(--ink-primary) !important;
+  text-shadow: none !important;
+  text-align: center !important;
+  width: 100%;
+}
+
+#root > div:nth-child(2) {
+  width: 100% !important;
+  max-width: 820px !important;
+  padding: 0 !important;
+  margin: 0 auto !important;
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+#root > div:nth-child(2):has(.card) {
+  justify-content: flex-start !important;
+  margin-top: 0.5rem !important;
+}
+
+#SearchForm {
+  width: 100%;
+  max-width: 740px;
+  margin: 0 auto !important;
+  animation: sanctuaryReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both;
+}
+
+#SearchForm .pt-5.pb-2.container,
+#SearchForm .px-0.container {
+  padding: 0 !important;
+  margin: 0 auto !important;
+  max-width: 100% !important;
+}
+
+#SearchForm .input-group {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 0.65rem;
+  width: 100%;
+  min-height: 64px;
+  background: var(--surface-glass) !important;
+  backdrop-filter: blur(14px) saturate(135%);
+  -webkit-backdrop-filter: blur(14px) saturate(135%);
+  border: 1px solid var(--hairline-strong) !important;
+  border-radius: 999px !important;
+  padding: 0.55rem 0.65rem 0.55rem 1.45rem !important;
+  box-shadow: var(--shadow-stage) !important;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
+}
+
+#SearchForm .input-group:focus-within {
+  border-color: var(--accent-gold) !important;
+  box-shadow: var(--shadow-stage), 0 0 0 4px var(--accent-gold-glow) !important;
+  transform: translateY(-1px);
+}
+
+#searchInput.searchbox_searchInput__3koyE {
+  flex: 1 1 auto !important;
+  min-width: 120px;
+  height: 50px !important;
+  background: transparent !important;
+  border: none !important;
+  box-shadow: none !important;
+  color: var(--ink-primary) !important;
+  padding: 0.35rem 0.5rem !important;
+  font-size: 1.08rem !important;
+  line-height: 50px !important;
+  outline: none !important;
+}
+
+#searchInput.searchbox_searchInput__3koyE::placeholder {
+  color: var(--ink-muted) !important;
+  font-family: 'Inter', 'Noto Naskh Arabic', sans-serif !important;
+  font-size: 0.98rem;
+  opacity: 0.92 !important;
+}
+
+#SearchButton.searchbox_searchBtn__2nqsl,
+.btn-primary {
+  flex: 0 0 auto;
+  margin: 0 !important;
+  height: 48px !important;
+  padding: 0 1.65rem !important;
+  border-radius: 999px !important;
+  background: linear-gradient(135deg, var(--accent-gold-bright), var(--accent-gold)) !important;
+  border: none !important;
+  color: #16110b !important;
+  font-family: 'Inter', sans-serif !important;
+  font-size: 0.92rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.015em;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  box-shadow: 0 6px 18px var(--accent-gold-glow) !important;
+  transition: transform 0.16s ease, filter 0.18s ease !important;
+}
+
+#SearchButton.searchbox_searchBtn__2nqsl:hover,
+.btn-primary:hover {
+  filter: brightness(1.06);
+  transform: translateY(-1px);
+}
+
+#SearchButton.searchbox_searchBtn__2nqsl:active,
+.btn-primary:active {
+  transform: translateY(0);
+}
+
+@media (max-width: 600px) {
+  #SearchForm .input-group {
+    min-height: 58px;
+    padding: 0.45rem 0.5rem 0.45rem 1.1rem !important;
+    gap: 0.45rem;
+  }
+  #searchInput.searchbox_searchInput__3koyE {
+    height: 44px !important;
+    line-height: 44px !important;
+    font-size: 1rem !important;
+  }
+  #SearchButton.searchbox_searchBtn__2nqsl {
+    height: 44px !important;
+    padding: 0 1.2rem !important;
+    font-size: 0.88rem !important;
+  }
+}
+
+.card {
+  width: 100%;
+  background: var(--surface-card) !important;
+  color: var(--ink-primary) !important;
+  border: 1px solid var(--hairline) !important;
+  border-radius: 20px !important;
+  box-shadow: var(--shadow-float) !important;
+  margin-top: 1.25rem !important;
+  margin-bottom: 1rem !important;
+  overflow: hidden;
+  contain: layout style paint;
+  animation: sanctuaryReveal 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.card:hover {
+  border-color: var(--hairline-strong) !important;
+  transform: translate3d(0, -1px, 0);
+}
+
+.card-header,
+.card-footer {
+  background: var(--surface-pill) !important;
+  border-color: var(--hairline) !important;
+  color: var(--ink-secondary) !important;
+}
+
+.card-body {
+  background: transparent !important;
+  padding: 1.4rem 1.65rem !important;
+}
+
+.wordList_word__2rgk7 {
+  font-size: 2.35rem !important;
+  font-weight: 700 !important;
+  color: var(--accent-gold) !important;
+  line-height: 1.45 !important;
+}
+
+.wordList_plural__2zWXr {
+  color: var(--ink-secondary) !important;
+  font-size: 1.15rem !important;
+  padding-top: 0.3rem !important;
+}
+
+.wordList_rootText__PHHo1,
+.word_rootText__QKxA1 {
+  display: inline-block;
+  background: var(--accent-emerald-bg) !important;
+  color: var(--accent-emerald) !important;
+  border: 1px solid rgba(74, 184, 138, 0.25);
+  border-radius: 999px;
+  padding: 0.18rem 0.9rem;
+  font-size: 1.2rem !important;
+  font-weight: 600;
+  word-spacing: 0.1rem !important;
+}
+
+.wordList_quranRefCount__5hxCY {
+  background-color: var(--accent-gold) !important;
+  color: #16110b !important;
+  border-radius: 999px !important;
+  padding: 0.22em 0.55em !important;
+  font-weight: 700 !important;
+}
+
+.quranreferences_QuranText__3N52x {
+  font-size: 1.35rem !important;
+  line-height: 1.95 !important;
+  color: var(--ink-primary) !important;
+  background: var(--surface-pill);
+  padding: 0.8rem 1.05rem;
+  border-radius: 12px;
+  border-right: 2.5px solid var(--accent-gold);
+}
+
+.wordList_explore__2meI_ { color: var(--accent-emerald) !important; }
+.wordList_share__2iy9Z { color: var(--accent-gold) !important; }
+.wordList_flag__3bbOr { color: var(--accent-crimson) !important; }
+
+.table,
+.wordList_formTable__2eaC4 {
+  color: var(--ink-primary) !important;
+}
+
+.table td,
+.table th,
+.wordList_formTable__2eaC4 td,
+.wordList_formTable__2eaC4 th {
+  border-color: var(--hairline) !important;
+  padding: 0.45rem 0.65rem !important;
+}
+
+.table-striped tbody tr:nth-of-type(odd) {
+  background-color: var(--surface-pill) !important;
+}
+
+.modal-content,
+.popover,
+.toast {
+  background-color: var(--surface-card) !important;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  color: var(--ink-primary) !important;
+  border: 1px solid var(--hairline-strong) !important;
+  border-radius: 18px !important;
+  box-shadow: var(--shadow-stage) !important;
+}
+
+.modal-header,
+.popover-header,
+.toast-header {
+  background: var(--surface-pill) !important;
+  color: var(--accent-gold) !important;
+  border-bottom: 1px solid var(--hairline) !important;
+}
+
+.modal-footer {
+  border-top: 1px solid var(--hairline) !important;
+}
+
+.popover-body {
+  color: var(--ink-primary) !important;
+}
+
+.close {
+  color: var(--ink-primary) !important;
+  text-shadow: none !important;
+}
+
+.yamliapi_menuPanel {
+  background-color: var(--surface-card) !important;
+  border: 1px solid var(--hairline-strong) !important;
+  border-radius: 12px !important;
+  overflow: hidden;
+}
+
+.yamliapi_menuContent {
+  background-color: transparent !important;
+}
+
+.yamliapi_anchor,
+.yamliapi_anchor * {
+  color: var(--accent-gold) !important;
+}
